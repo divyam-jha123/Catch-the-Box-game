@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script
+      crossorigin
+      src="https://unpkg.com/react@18/umd/react.development.js"
+    ></script>
+    <script
+      crossorigin
+      src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"
+    ></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <title>Document</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+      #container {
+        height: 27rem;
+        width: 18rem;
+        background-color: aliceblue;
+        border: 2px solid black;
+        position: relative;
+      }
+      .box {
+        position: absolute;
+        height: 50px;
+        width: 50px;
+        background-color: red;
+      }
+      .score{
+        display: inline;
+      }
+    </style>
+  </head>
+  <body>
+    <script type="text/babel">
+      //transpiler
+      //select that node
+      const rootEle = document.querySelector("body");
+
+      function Game() {
+        let count = 0;
+        function handleClick() {
+          count++;
+          // console.log(count);
+          const score = document.querySelector(".score");
+          score.innerText = "Scores: " + count;
+
+          let randomY = Math.floor(Math.random() * 24);
+          let randomX = Math.floor(Math.random() * 15);
+
+          console.log(randomX);
+          console.log(randomY);
+          const box = document.querySelector(".box");
+          box.style.transform = `translate(${randomX}rem, ${randomY}rem)`;
+        }
+        return (
+          <div id="container">
+            <div class="score">Scores: 0</div>
+            <div class="box" onClick={handleClick}></div>
+          </div>
+        );
+      }
+
+      ReactDOM.render(<Game />, rootEle);
+    </script>
+  </body>
+</html>
